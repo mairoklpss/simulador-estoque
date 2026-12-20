@@ -48,14 +48,19 @@ Você precisa ter o **Python 3** instalado. O projeto não utiliza bibliotecas e
    python main.py
    ```
 
-## Menu do simulador
+## Menu no terminal
 
-| Opção | Ação | Resultado |
-|:---:|---|---|
-| `1` | Entrada de produto | Cadastra um produto ou soma unidades ao saldo existente. |
-| `2` | Saída de produto | Mostra o estoque, solicita o item e a quantidade e confirma a retirada. |
-| `3` | Ver estoque | Exibe todos os produtos e as respectivas quantidades. |
-| `4` | Sair | Encerra o programa. |
+```text
+╭────────────────────────────────────╮
+│        SIMULADOR DE ESTOQUE        │
+├────────────────────────────────────┤
+│  1  Entrada de produto             │
+│  2  Saída de produto               │
+│  3  Ver estoque                    │
+│  4  Sair                           │
+╰────────────────────────────────────╯
+Sua escolha ›
+```
 
 ## Um detalhe importante
 
