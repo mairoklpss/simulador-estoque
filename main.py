@@ -1,63 +1,76 @@
 estoque = {"mouse" : 10}
 
+# Cores ANSI usadas somente para formatar a interface no terminal.
+RESET = "\033[0m"
+BOLD = "\033[1m"
+DIM = "\033[2m"
+CYAN = "\033[96m"
+BLUE = "\033[94m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+
 while True:
     # Exibe o menu a cada nova ação.
     print(
-        '''
-        1 - Entrada de Produto
-        2 - Saída de Produto
-        3 - Ver estoque
-        4 - Sair
-        '''
-        )
+        f"\n{CYAN}{BOLD}╭────────────────────────────────────╮\n"
+        f"│        SIMULADOR DE ESTOQUE        │\n"
+        f"├────────────────────────────────────┤\n"
+        f"│  {GREEN}1{CYAN}  {'Entrada de produto':<31}│\n"
+        f"│  {BLUE}2{CYAN}  {'Saída de produto':<31}│\n"
+        f"│  {YELLOW}3{CYAN}  {'Ver estoque':<31}│\n"
+        f"│  {RED}4{CYAN}  {'Sair':<31}│\n"
+        f"╰────────────────────────────────────╯{RESET}"
+    )
 
     # Lê a opção escolhida pelo usuário.
-    escolha_usuario = input("Escreva o número da ação desejada: ")
+    escolha_usuario = input(f"{BOLD}{CYAN}Sua escolha {DIM}›{RESET} ")
 
     # Entrada: adiciona quantidade a um produto já existente ou cadastra um novo.
     if escolha_usuario == "1":
-        produto = input("\nNome do produto: ").lower()
+        produto = input(f"\n{CYAN}Nome do produto {DIM}›{RESET} ").lower()
 
         # Antes de alterar, confirma a entrada caso o produto já exista no estoque.
         if produto in estoque:
             while True:
                 print(
-                    '''
-                    1 - Sim, quero adicionar mais desse produto
-                    2 - Não, cancelar entrada
-                    '''
-                    )
-                confirma_entrada = input(f"{produto} já está cadastrado no estoque, deseja continuar? (escolha uma das opções acima): ")
+                    f"\n{YELLOW}{BOLD}CONFIRMAR ENTRADA{RESET}\n"
+                    f"  {GREEN}[1]{RESET} Adicionar mais deste produto\n"
+                    f"  {RED}[2]{RESET} Cancelar entrada"
+                )
+                confirma_entrada = input(
+                    f"{CYAN}{produto} já está cadastrado. Deseja continuar? {DIM}›{RESET} "
+                )
                 if confirma_entrada == "1":
-                    quantidade = int(input("Quantidade: "))
+                    quantidade = int(input(f"{CYAN}Quantidade {DIM}›{RESET} "))
                     estoque[produto] += quantidade    
-                    print("\nAdicionado com sucesso!") 
+                    print(f"\n{GREEN}{BOLD}✓ Produto adicionado com sucesso!{RESET}") 
                     break
                 elif confirma_entrada == "2":
-                    print("\nEntrada cancelada.") 
+                    print(f"\n{YELLOW}Entrada cancelada.{RESET}") 
                     break
                 else:
-                    print("\nAção inválida. Tente Novamente.")
+                    print(f"\n{RED}Ação inválida. Tente novamente.{RESET}")
 
         # Para um produto novo, cria uma chave no estoque com a quantidade informada.
         else:
-            quantidade = int(input("Quantidade: "))
+            quantidade = int(input(f"{CYAN}Quantidade {DIM}›{RESET} "))
             estoque[produto] = quantidade 
-            print("\nAdicionado com sucesso!") 
+            print(f"\n{GREEN}{BOLD}✓ Produto adicionado com sucesso!{RESET}") 
 
     # Saída: verifica a quantidade disponível antes de remover produtos.
     elif escolha_usuario == "2":
         # Mostra os itens disponíveis antes de pedir qual produto será retirado.
-        print("\nEstoque:")
+        print(f"\n{BLUE}{BOLD}ESTOQUE ATUAL{RESET}")
         
         if estoque:
             for produto, quantidade in estoque.items():
-                print(f"• {produto}: {quantidade}")
+                print(f"  {DIM}•{RESET} {BOLD}{produto}{RESET} {DIM}|{RESET} {YELLOW}{quantidade} unidade(s){RESET}")
         else:
-            print("\nEstoque vazio.")
+            print(f"  {YELLOW}Estoque vazio.{RESET}")
 
-        produto = input("\nNome do produto: ").lower()
-        quantidade = int(input("Quantidade: "))
+        produto = input(f"\n{CYAN}Nome do produto {DIM}›{RESET} ").lower()
+        quantidade = int(input(f"{CYAN}Quantidade {DIM}›{RESET} "))
 
         # Se não houver estoque suficiente, oferece uma nova quantidade ou cancelamento.
         while produto in estoque and estoque[produto] < quantidade:
@@ -67,61 +80,65 @@ while True:
 
             while True:
                 print(
-                    '''
-                    1 - Sim
-                    2 - Não, cancelar saída
-                    '''
-                    )
-                confirma_entrada = input(f"Quantidade insuficiente. Há apenas {qtd_produto_estoque} em estoque, deseja tentar novamente? (escolha uma das opções acima): ")
+                    f"\n{YELLOW}{BOLD}QUANTIDADE INSUFICIENTE{RESET}\n"
+                    f"  Disponível: {BOLD}{qtd_produto_estoque}{RESET}\n"
+                    f"  {GREEN}[1]{RESET} Tentar outra quantidade\n"
+                    f"  {RED}[2]{RESET} Cancelar saída"
+                )
+                confirma_entrada = input(
+                    f"{CYAN}Deseja tentar novamente? {DIM}›{RESET} "
+                )
 
                 # Uma nova tentativa permite digitar outra quantidade menor ou igual ao estoque.
                 if confirma_entrada == "1":
-                    quantidade = int(input("Quantidade: "))
+                    quantidade = int(input(f"{CYAN}Nova quantidade {DIM}›{RESET} "))
                     # Após uma quantidade válida, encerra esta etapa e segue para a confirmação final.
                     if estoque[produto] >= quantidade:
                         break
                 elif confirma_entrada == "2":
-                    print("\nSaída cancelada.") 
+                    print(f"\n{YELLOW}Saída cancelada.{RESET}") 
                     break
                 elif confirma_entrada not in ("1", "2"):   
-                    print("\nAção inválida. Tente Novamente.")
+                    print(f"\n{RED}Ação inválida. Tente novamente.{RESET}")
             break
 
         # Com estoque suficiente, solicita confirmação antes de efetuar a retirada.
         if produto in estoque and estoque[produto] >= quantidade:
             while True:
                 print(
-                    '''
-                    1 - Sim
-                    2 - Não, cancelar saída
-                    '''
-                    )
-                confirma_entrada = input(f"{quantidade} de {produto} será retirado do estoque, deseja continuar? (escolha uma das opções acima): ")
+                    f"\n{YELLOW}{BOLD}CONFIRMAR SAÍDA{RESET}\n"
+                    f"  {BOLD}{quantidade}{RESET} unidade(s) de {BOLD}{produto}{RESET} serão retiradas.\n"
+                    f"  {GREEN}[1]{RESET} Confirmar retirada\n"
+                    f"  {RED}[2]{RESET} Cancelar saída"
+                )
+                confirma_entrada = input(
+                    f"{CYAN}Deseja continuar? {DIM}›{RESET} "
+                )
                 if confirma_entrada == "1":
                     estoque[produto] -= quantidade    
-                    print("\nRemovido com sucesso!") 
+                    print(f"\n{GREEN}{BOLD}✓ Retirada realizada com sucesso!{RESET}") 
                     break
                 elif confirma_entrada == "2":
-                    print("\nSaída cancelada.") 
+                    print(f"\n{YELLOW}Saída cancelada.{RESET}") 
                     break
                 else:
-                    print("\nAção inválida. Tente Novamente.")
+                    print(f"\n{RED}Ação inválida. Tente novamente.{RESET}")
 
     # Consulta: lista todos os produtos e suas quantidades sem alterar o estoque.
     elif escolha_usuario == "3":
-        print("\nEstoque:")
+        print(f"\n{BLUE}{BOLD}ESTOQUE ATUAL{RESET}")
 
         # Trata o estoque vazio separadamente para evitar uma listagem sem conteúdo.
         if estoque:
             for produto, quantidade in estoque.items():
-                print(f"• {produto}: {quantidade}")
+                print(f"  {DIM}•{RESET} {BOLD}{produto}{RESET} {DIM}|{RESET} {YELLOW}{quantidade} unidade(s){RESET}")
         else:
-            print("\nEstoque vazio.")
+            print(f"  {YELLOW}Estoque vazio.{RESET}")
 
     # Encerra o laço principal e finaliza o sistema.
     elif escolha_usuario == "4":
-        print("\nSistema encerrado")
+        print(f"\n{CYAN}{BOLD}Sistema encerrado. Até mais!{RESET}")
         break
     # Qualquer opção fora do menu recebe uma mensagem de erro.
     else:
-        print("\nAção inválida. Tente Novamente.")
+        print(f"\n{RED}Ação inválida. Escolha uma opção de 1 a 4.{RESET}")
