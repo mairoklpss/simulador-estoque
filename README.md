@@ -71,6 +71,6 @@ Este projeto é uma base prática para explorar estruturas de controle, dicioná
 
 <div align="center">
 
-Feito com Python e vontade de aprender.
+Feito com Python
 
 </div>
