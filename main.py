@@ -70,6 +70,12 @@ while True:
             print(f"  {YELLOW}Estoque vazio.{RESET}")
 
         produto = input(f"\n{CYAN}Nome do produto {DIM}›{RESET} ").lower()
+
+        # Repete a solicitação até o usuário informar um produto cadastrado.
+        while produto not in estoque:
+            print(f"\n{RED}{BOLD}{produto}{RESET} {RED}não está disponível no estoque{RESET}")
+            produto = input(f"\n{CYAN}Nome do produto {DIM}›{RESET} ").lower()
+
         quantidade = int(input(f"{CYAN}Quantidade {DIM}›{RESET} "))
 
         # Se não houver estoque suficiente, oferece uma nova quantidade ou cancelamento.
