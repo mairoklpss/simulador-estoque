@@ -1,4 +1,4 @@
-estoque = {"mouse": 10}
+estoque = {"mouse" : 10}
 
 while True:
     # Exibe o menu a cada nova ação.
@@ -16,7 +16,7 @@ while True:
 
     # Entrada: adiciona quantidade a um produto já existente ou cadastra um novo.
     if escolha_usuario == "1":
-        produto = input("Nome do produto: ").lower()
+        produto = input("\nNome do produto: ").lower()
 
         # Antes de alterar, confirma a entrada caso o produto já exista no estoque.
         if produto in estoque:
@@ -31,24 +31,32 @@ while True:
                 if confirma_entrada == "1":
                     quantidade = int(input("Quantidade: "))
                     estoque[produto] += quantidade    
-                    print("Adicionado com sucesso!") 
+                    print("\nAdicionado com sucesso!") 
                     break
                 elif confirma_entrada == "2":
-                    print("Entrada cancelada.") 
+                    print("\nEntrada cancelada.") 
                     break
                 else:
-                    print("Ação inválida. Tente Novamente.")
+                    print("\nAção inválida. Tente Novamente.")
 
         # Para um produto novo, cria uma chave no estoque com a quantidade informada.
         else:
             quantidade = int(input("Quantidade: "))
             estoque[produto] = quantidade 
-            print("Adicionado com sucesso!") 
+            print("\nAdicionado com sucesso!") 
 
     # Saída: verifica a quantidade disponível antes de remover produtos.
     elif escolha_usuario == "2":
-        print(estoque)
-        produto = input("Nome do produto: ").lower()
+        # Mostra os itens disponíveis antes de pedir qual produto será retirado.
+        print("\nEstoque:")
+        
+        if estoque:
+            for produto, quantidade in estoque.items():
+                print(f"• {produto}: {quantidade}")
+        else:
+            print("\nEstoque vazio.")
+
+        produto = input("\nNome do produto: ").lower()
         quantidade = int(input("Quantidade: "))
 
         # Se não houver estoque suficiente, oferece uma nova quantidade ou cancelamento.
@@ -73,10 +81,10 @@ while True:
                     if estoque[produto] >= quantidade:
                         break
                 elif confirma_entrada == "2":
-                    print("Saída cancelada.") 
+                    print("\nSaída cancelada.") 
                     break
                 elif confirma_entrada not in ("1", "2"):   
-                    print("Ação inválida. Tente Novamente.")
+                    print("\nAção inválida. Tente Novamente.")
             break
 
         # Com estoque suficiente, solicita confirmação antes de efetuar a retirada.
@@ -91,15 +99,29 @@ while True:
                 confirma_entrada = input(f"{quantidade} de {produto} será retirado do estoque, deseja continuar? (escolha uma das opções acima): ")
                 if confirma_entrada == "1":
                     estoque[produto] -= quantidade    
-                    print("Removido com sucesso!") 
+                    print("\nRemovido com sucesso!") 
                     break
                 elif confirma_entrada == "2":
-                    print("Saída cancelada.") 
+                    print("\nSaída cancelada.") 
                     break
                 else:
-                    print("Ação inválida. Tente Novamente.")
+                    print("\nAção inválida. Tente Novamente.")
 
+    # Consulta: lista todos os produtos e suas quantidades sem alterar o estoque.
+    elif escolha_usuario == "3":
+        print("\nEstoque:")
 
-    # Exibe o estado atual do estoque ao final de cada operação.
-    print(estoque)
+        # Trata o estoque vazio separadamente para evitar uma listagem sem conteúdo.
+        if estoque:
+            for produto, quantidade in estoque.items():
+                print(f"• {produto}: {quantidade}")
+        else:
+            print("\nEstoque vazio.")
 
+    # Encerra o laço principal e finaliza o sistema.
+    elif escolha_usuario == "4":
+        print("\nSistema encerrado")
+        break
+    # Qualquer opção fora do menu recebe uma mensagem de erro.
+    else:
+        print("\nAção inválida. Tente Novamente.")
